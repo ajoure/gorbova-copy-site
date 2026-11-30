@@ -16,7 +16,7 @@ jobs:
           import json,re,subprocess
           from pathlib import Path
           from html.parser import HTMLParser
-          allowed={'.nojekyll','index.html','404.html','robots.txt','copy-version.json','.github/workflows/closed-preview-guard.yml'}
+          allowed={'CNAME','.nojekyll','index.html','404.html','robots.txt','copy-version.json','.github/workflows/closed-preview-guard.yml'}
           assert set(subprocess.check_output(['git','ls-files'],text=True).splitlines())==allowed
           class Closed(HTMLParser):
               def handle_starttag(self,tag,attrs):
@@ -27,7 +27,9 @@ jobs:
           assert 'noindex,nofollow' in html and 'Копия закрыта' in html
           assert not re.search(r'https?://|supabase|eyJ|sk-[A-Za-z0-9]',html,re.I)
           assert 'Disallow: /' in Path('robots.txt').read_text()
+          assert Path('CNAME').read_text()=='new.gorbova.by\n'
           v=json.loads(Path('copy-version.json').read_text())
+          assert v['public_host']=='new.gorbova.by'
           assert v['access_mode']=='closed' and v['application_included'] is False and v['api_keys_included'] is False
           print('PASS: closed HTML only; no application, forms, links, keys or old assets')
           PYCODE
