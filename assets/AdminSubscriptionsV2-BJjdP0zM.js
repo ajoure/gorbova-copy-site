@@ -1,1 +1,0 @@
-import{j as a}from"./index-Di5CRhoo.js";import{cd as o,bq as s}from"./App-8dDkLRLa.js";function n(){const t=o();return a.jsx(s,{to:`/admin/payments/auto-renewals${t.search}`,replace:!0})}export{n as default};

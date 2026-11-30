@@ -21,12 +21,14 @@ assert re.fullmatch('[a-f0-9]{40}',v['copy_tool_sha'])
 assert v['access_mode']=='qa' and v['noindex'] is True and v['private_keys_present'] is False
 assert v['app_host']=='https://new.gorbova.by' and v['canonical_payment_host']==v['app_host']
 assert re.fullmatch('[a-f0-9]{64}',v['qa_gate_sha256'])
+assert v['auth_ingress_verifier_passed'] is True
+assert v['auth_ingress_verifier_sha256']=='dc4632003df7686dc96706fb72c45e78bc3672f977219b34dfcee5506b575ae7'
 assert 'dist' not in v and 'published' not in v
 assert Path('CNAME').read_text()=='new.gorbova.by\n'
 assert Path('robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
 html=Path('index.html').read_text();assert 'noindex, nofollow' in html
 assert Path('404.html').read_text()==html
 scripts='\n'.join(p.read_text() for p in Path('assets').glob('*.js'))
-for marker in ['copy_preview_is_qa_user','copy_qa_run','http://127.0.0.1:8772','gorbova-copy-qa-session','QA: просмотр админки','QA: личный кабинет']:
+for marker in ['copy_preview_is_qa_user','copy_qa_run','http://127.0.0.1:8772','gorbova-copy-qa-verify','QA: просмотр админки','QA: личный кабинет']:
  assert marker in scripts,'QA boundary missing'
 print('PASS: immutable QA artifact, noindex, target-only anon credential; native gates verified separately')
