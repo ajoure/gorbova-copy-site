@@ -1,1 +1,0 @@
-import{c5 as c,c6 as o,c7 as i,c8 as g}from"./index-D1DWNqWE.js";function u(e,t,n){if(typeof e=="string"&&!e.match(c))return o(e,{...n,timeZone:t});e=o(e,n);const s=i(e.getFullYear(),e.getMonth(),e.getDate(),e.getHours(),e.getMinutes(),e.getSeconds(),e.getMilliseconds()).getTime(),r=g(t,new Date(s));return new Date(s+r)}export{u as f};

@@ -1,0 +1,33 @@
+name: Closed preview guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  closed-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify closed artifact has no application entry points
+        run: |
+          python3 - <<'PYCODE'
+          import json,re,subprocess
+          from pathlib import Path
+          from html.parser import HTMLParser
+          allowed={'.nojekyll','index.html','404.html','robots.txt','copy-version.json','.github/workflows/closed-preview-guard.yml'}
+          assert set(subprocess.check_output(['git','ls-files'],text=True).splitlines())==allowed
+          class Closed(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  assert tag not in {'script','form','input','button','iframe','object','embed','a','link'}, tag
+                  assert not any(k.startswith('on') or k in {'src','href','action'} for k,v in attrs)
+          html=Path('index.html').read_text();Closed().feed(html)
+          assert Path('404.html').read_text()==html
+          assert 'noindex,nofollow' in html and 'Копия закрыта' in html
+          assert not re.search(r'https?://|supabase|eyJ|sk-[A-Za-z0-9]',html,re.I)
+          assert 'Disallow: /' in Path('robots.txt').read_text()
+          v=json.loads(Path('copy-version.json').read_text())
+          assert v['access_mode']=='closed' and v['application_included'] is False and v['api_keys_included'] is False
+          print('PASS: closed HTML only; no application, forms, links, keys or old assets')
+          PYCODE
