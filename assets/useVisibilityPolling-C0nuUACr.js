@@ -1,0 +1,1 @@
+import{r as t}from"./index-Di5CRhoo.js";function o(i){const[n,d]=t.useState(typeof document<"u"&&typeof document.hidden<"u"?!document.hidden:!0);return t.useEffect(()=>{const e=()=>d(!document.hidden);return document.addEventListener("visibilitychange",e),()=>document.removeEventListener("visibilitychange",e)},[]),n?i:!1}export{o as u};

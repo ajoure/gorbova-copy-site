@@ -1,1 +1,0 @@
-import{j as s}from"./index-Cdp7Mpym.js";function l({item:e,level:n=0}){return s.jsxs("div",{children:[s.jsxs("p",{children:[s.jsxs("strong",{children:[e.id,"."]})," ",e.text]}),e.subItems&&e.subItems.length>0&&s.jsx("ul",{className:"list-none mt-2 space-y-2 ml-6",children:e.subItems.map(t=>s.jsx("li",{children:s.jsx(l,{item:t,level:n+1})},t.id))})]})}export{l as L};
