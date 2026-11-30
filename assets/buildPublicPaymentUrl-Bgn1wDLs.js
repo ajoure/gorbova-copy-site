@@ -1,1 +1,0 @@
-const t="https://gorbova.by",u=["lovable.dev","lovable.app","lovableproject.com","localhost","127.0.0.1"];function c(o){if(!o)return!0;const r=o.toLowerCase();return u.some(a=>r.includes(a))}function i(o,r){return`${t}/pay/${o}`}function n(o,r){return`${t}/pay?product=${o}`}export{i as a,n as b,c as i};
