@@ -1,9 +1,1 @@
-{
-  "access_mode": "closed",
-  "application_included": false,
-  "api_keys_included": false,
-  "noindex": true,
-  "source_sha": "4f073693eaa049baa9f2c19380aaf296435e5036",
-  "closure_sha": "52612ef2e8060ee734725add99c78551b1370aa2",
-  "public_host": "new.gorbova.by"
-}
+{"source_sha": "8f3388b634eec7d9df9570a5888ff6285ccddf26", "copy_tool_sha": "b7a2c7d1668abb31badd331d5083c8d3b2f356e1", "script_sha256": "58fecc35367d5b5a0b88668bb285ca9743581b4f4c47eef97bf0387e237e23af", "files": 362, "noindex": true, "source_ref_remaining": false, "private_keys_present": false, "app_host": "https://new.gorbova.by", "canonical_payment_host": "https://new.gorbova.by", "main_host_binding": true, "access_mode": "qa", "removed_export_assets": 4, "qa_gate_sha256": "f36092d19d40be41ec6be51882ff92f6cdefc2f1b975ee0faf4c0fd5cd880c14"}

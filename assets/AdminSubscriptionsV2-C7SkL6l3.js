@@ -1,0 +1,1 @@
+import{j as a}from"./index-Rf5eildZ.js";import{cd as o,bq as s}from"./App-DMLrJox7.js";function n(){const t=o();return a.jsx(s,{to:`/admin/payments/auto-renewals${t.search}`,replace:!0})}export{n as default};
