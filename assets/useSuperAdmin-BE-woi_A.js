@@ -1,0 +1,1 @@
+import{T as a}from"./App-DkbcOFsO.js";import{s}from"./index-D1btBJyp.js";function n(){return a({queryKey:["is-super-admin"],queryFn:async()=>{const{data:{user:r}}=await s.auth.getUser();if(!r)return!1;const{data:u,error:e}=await s.rpc("is_super_admin",{_user_id:r.id});return e?(console.error("useSuperAdmin error:",e),!1):u===!0},staleTime:300*1e3})}export{n as u};
